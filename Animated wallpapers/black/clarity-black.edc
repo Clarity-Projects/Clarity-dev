@@ -1,0 +1,82 @@
+/* Clarity - fondo animado (black).  Compilar:  edje_cc -id . -fd . clarity-black.edc clarity-black.edj */
+images {
+   image: "bg.jpg" LOSSY 95;
+   image: "blob.png" COMP;
+   image: "logo.png" COMP;
+   image: "ring.png" COMP;
+}
+collections {
+   group {
+      name: "e/desktop/background";
+      parts {
+         /* 1. fondo difuminado estatico */
+         part { name: "base";
+            description { state: "default" 0.0; image.normal: "bg.jpg"; }
+         }
+         /* 2. manchas de luz que derivan muy despacio (ciclos de 22, 29 y 37 s, nunca se alinean) */
+      part { name: "blob1";
+         description { state: "default" 0.0; rel1.relative: 0.050 -0.150; rel2.relative: 0.600 0.650; color: 110 130 255 110; image.normal: "blob.png"; }
+         description { state: "drift" 0.0; rel1.relative: 0.300 0.050; rel2.relative: 0.850 0.900; color: 110 130 255 110; image.normal: "blob.png"; }
+      }
+      part { name: "blob2";
+         description { state: "default" 0.0; rel1.relative: 0.550 -0.200; rel2.relative: 1.100 0.500; color: 70 150 255 100; image.normal: "blob.png"; }
+         description { state: "drift" 0.0; rel1.relative: 0.300 0.050; rel2.relative: 0.850 0.750; color: 70 150 255 100; image.normal: "blob.png"; }
+      }
+      part { name: "blob3";
+         description { state: "default" 0.0; rel1.relative: 0.200 0.500; rel2.relative: 0.700 1.200; color: 140 120 255 80; image.normal: "blob.png"; }
+         description { state: "drift" 0.0; rel1.relative: 0.450 0.350; rel2.relative: 0.950 1.050; color: 140 120 255 80; image.normal: "blob.png"; }
+      }
+         /* 3. halo detras del logo, respira cada 10 s */
+         part { name: "glow";
+            description { state: "default" 0.0;
+               rel1.relative: 0.34 0.0; rel2.relative: 0.66 1.0; aspect: 1.0 1.0; aspect_preference: HORIZONTAL;
+               color: 130 150 255 22; image.normal: "blob.png"; }
+            description { state: "bright" 0.0; inherit: "default" 0.0;
+               rel1.relative: 0.25 0.0; rel2.relative: 0.75 1.0; color: 130 150 255 110; }
+         }
+         /* 4. anillos finos que giran alrededor del logo (uno en cada sentido) */
+         part { name: "ring_a";
+            description { state: "default" 0.0;
+               rel1.relative: 0.4125 0.0; rel2.relative: 0.5875 1.0; aspect: 1.0 1.0; aspect_preference: HORIZONTAL;
+               color: 200 212 255 140; image.normal: "ring.png"; map.on: 1; map.smooth: 1; map.rotation.z: 0; }
+            description { state: "spin" 0.0; inherit: "default" 0.0; map.rotation.z: 360; }
+         }
+         part { name: "ring_b";
+            description { state: "default" 0.0;
+               rel1.relative: 0.385 0.0; rel2.relative: 0.615 1.0; aspect: 1.0 1.0; aspect_preference: HORIZONTAL;
+               color: 200 212 255 80; image.normal: "ring.png"; map.on: 1; map.smooth: 1; map.rotation.z: 0; }
+            description { state: "spin" 0.0; inherit: "default" 0.0; map.rotation.z: -360; }
+         }
+         /* 5. logo centrado */
+         part { name: "logo";
+            description { state: "default" 0.0;
+               rel1.relative: 0.4417 0.0; rel2.relative: 0.5583 1.0; aspect: 1.0 1.0; aspect_preference: HORIZONTAL;
+               color: 255 255 255 242; image.normal: "logo.png"; }
+         }
+      }
+      programs {
+      program { name: "blob1_go"; signal: "show"; source: "";
+         action: STATE_SET "drift" 0.0; target: "blob1"; transition: SINUSOIDAL 22.0; after: "blob1_back"; }
+      program { name: "blob1_back"; action: STATE_SET "default" 0.0; target: "blob1";
+         transition: SINUSOIDAL 22.0; after: "blob1_go"; }
+      program { name: "blob2_go"; signal: "show"; source: "";
+         action: STATE_SET "drift" 0.0; target: "blob2"; transition: SINUSOIDAL 29.0; after: "blob2_back"; }
+      program { name: "blob2_back"; action: STATE_SET "default" 0.0; target: "blob2";
+         transition: SINUSOIDAL 29.0; after: "blob2_go"; }
+      program { name: "blob3_go"; signal: "show"; source: "";
+         action: STATE_SET "drift" 0.0; target: "blob3"; transition: SINUSOIDAL 37.0; after: "blob3_back"; }
+      program { name: "blob3_back"; action: STATE_SET "default" 0.0; target: "blob3";
+         transition: SINUSOIDAL 37.0; after: "blob3_go"; }
+         program { name: "glow_go"; signal: "show"; source: ""; action: STATE_SET "bright" 0.0; target: "glow";
+            transition: SINUSOIDAL 5.0; after: "glow_back"; }
+         program { name: "glow_back"; action: STATE_SET "default" 0.0; target: "glow";
+            transition: SINUSOIDAL 5.0; after: "glow_go"; }
+         program { name: "ring_a_go"; signal: "show"; source: ""; action: STATE_SET "spin" 0.0; target: "ring_a";
+            transition: LINEAR 55.0; after: "ring_a_reset"; }
+         program { name: "ring_a_reset"; action: STATE_SET "default" 0.0; target: "ring_a"; after: "ring_a_go"; }
+         program { name: "ring_b_go"; signal: "show"; source: ""; action: STATE_SET "spin" 0.0; target: "ring_b";
+            transition: LINEAR 90.0; after: "ring_b_reset"; }
+         program { name: "ring_b_reset"; action: STATE_SET "default" 0.0; target: "ring_b"; after: "ring_b_go"; }
+      }
+   }
+}

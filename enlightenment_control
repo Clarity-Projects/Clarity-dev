@@ -1,0 +1,8 @@
+Package: enlightenment
+Version: 0.28.0-1+clarity
+Architecture: amd64
+Maintainer: Angel Arteaga
+Priority: optional
+Section: x11
+Depends: efl (>= 1.29.0), libc6 (>= 2.38), libexif12 (>= 0.6.21-1~), libpipewire-0.3-0t64 (>= 0.3.6), libpulse0 (>= 0.99.1), libuuid1 (>= 2.16), libwayland-client0 (>= 1.20.0), libwayland-server0 (>= 1.9.91), libxkbcommon0 (>= 0.5.0), xwayland, bluez, rfkill, network-manager, bc, pipewire, pipewire-audio, wireplumber, acpid, packagekit, udisks2, ffmpeg, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, fonts-roboto
+Description: enlightenment (Compiled by Clarity)

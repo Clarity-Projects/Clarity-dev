@@ -1,0 +1,16 @@
+Clarity - fondos animados para Enlightenment (light / dark / black)
+
+Cada carpeta tiene su .edc y sus imagenes. Compilar con ./build.sh (deja los .edj junto al script) y elegir el fondo en
+Ajustes > Apariencia > Fondo de pantalla.
+
+Animacion (todo en bucle, muy lento):
+ - 3 manchas de luz azul que derivan, ciclos de 22, 29 y 37 s (no se alinean, nunca se repite igual)
+ - halo detras del logo que respira (crece y se aclara) cada 10 s
+ - 2 anillos finos que giran alrededor del logo en sentidos opuestos (55 s y 90 s por vuelta)
+El logo esta fijo en el centro.
+
+Ajustes rapidos en clarity-<tema>.edc:
+ - velocidad: los numeros de "transition: SINUSOIDAL xx.0" / "LINEAR xxx.0" (mas alto = mas lento)
+ - fuerza de las manchas: el 4.o valor de "color:" en blob1..blob3
+ - anillos: el 4.o valor de "color:" en ring_a / ring_b (0 = ocultos)
+Imagen base a 3840x2160, pensada para pantallas 16:9.
